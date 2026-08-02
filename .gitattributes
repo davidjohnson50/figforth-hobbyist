@@ -1,0 +1,35 @@
+# Default: don't let git guess or convert line endings for anything.
+* -text
+
+# --- Historical source: preserve CRLF as-is ---
+# FIGFORTH.ASM was authored/assembled under DOS-era tools and is CRLF
+# throughout. Keep it that way on checkout and check-in, on every OS.
+*.ASM text eol=crlf
+*.asm text eol=crlf
+
+# --- Modern text files added/edited on this OS: normalize to LF ---
+*.md   text eol=lf
+LICENSE text eol=lf
+*.py   text eol=lf
+
+# --- Forth block file: fixed-width binary records, not line-oriented text ---
+# Never diff, merge, or convert this. Treat as opaque binary.
+*.BLK  -text -diff binary
+*.blk  -text -diff binary
+
+# --- Disk/boot images and raw binaries: opaque binary ---
+*.COM  -text -diff binary
+*.com  -text -diff binary
+*.bin  binary
+*.img  binary
+
+# SPACE.TXT is a fixed-width padding/data file despite the .TXT extension,
+# not prose - treat as binary so git never touches its bytes.
+SPACE.TXT -text -diff binary
+
+# --- GitHub language stats ---
+# Keep GitHub's linguist from misclassifying the assembler dialect or
+# swamping the repo stats with generated glossary markdown.
+*.ASM linguist-language=Assembly
+myforth_glossary.md linguist-generated=true
+FIGFORTH_glossary.md linguist-generated=true

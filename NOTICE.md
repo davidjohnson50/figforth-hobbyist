@@ -1,0 +1,1 @@
+Original scripts, explanatory documentation, modifications, and archival work authored by David Johnson are dedicated under CC0-1.0. No claim is made that CC0 applies to pre-existing FIG-FORTH, MVP-FORTH, KFORTH, or other incorporated historical material.

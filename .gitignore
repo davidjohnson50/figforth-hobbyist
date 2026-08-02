@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+
+# Generated build products
+*.OBJ
+bootdsk.img
+FORTH2.SYS
+FIG2.COM
+MYDSKIMG.BLK
